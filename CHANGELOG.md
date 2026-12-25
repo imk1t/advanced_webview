@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- Add `AdvancedWebViewController.setContentBlockers`, `ContentBlockerRule`, `ContentBlockerAction` and `ContentBlockerResourceType`: block requests whose URL matches a regular expression (optionally only for some resource types) and hide page elements with a CSS selector. iOS compiles the rules to a `WKContentRuleList`; Android cancels requests in `shouldInterceptRequest`, infers the resource type from the request, and hides elements with a document-start script.
 - Add `WebViewSettings.backgroundColor`: set the WebView's background color (alpha respected) behind the page and before it loads. It takes precedence over `transparentBackground`; `null` keeps the previous behaviour.
 
 ## 0.12.0 - 2026-11-19
