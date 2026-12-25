@@ -218,6 +218,7 @@ class WebViewSettingsMessage {
     required this.builtInZoomControls,
     required this.displayZoomControls,
     required this.transparentBackground,
+    this.backgroundColor,
     required this.passkeysEnabled,
     required this.allowsBackForwardNavigationGestures,
     required this.inspectable,
@@ -261,6 +262,10 @@ class WebViewSettingsMessage {
   bool displayZoomControls;
 
   bool transparentBackground;
+
+  /// ARGB color of the WebView behind the page; null keeps the default (white,
+  /// or clear when `transparentBackground` is set).
+  int? backgroundColor;
 
   /// Android only. Ignored on iOS, where WebAuthn is governed by entitlements.
   bool passkeysEnabled;
@@ -354,6 +359,7 @@ class WebViewSettingsMessage {
       builtInZoomControls,
       displayZoomControls,
       transparentBackground,
+      backgroundColor,
       passkeysEnabled,
       allowsBackForwardNavigationGestures,
       inspectable,
@@ -394,30 +400,31 @@ class WebViewSettingsMessage {
       builtInZoomControls: result[4]! as bool,
       displayZoomControls: result[5]! as bool,
       transparentBackground: result[6]! as bool,
-      passkeysEnabled: result[7]! as bool,
-      allowsBackForwardNavigationGestures: result[8]! as bool,
-      inspectable: result[9]! as bool,
-      textZoom: result[10]! as int,
-      cacheMode: result[11]! as CacheModeMessage,
-      incognito: result[12]! as bool,
-      javaScriptCanOpenWindowsAutomatically: result[13]! as bool,
-      scrollbarsVisible: result[14]! as bool,
-      overScrollEnabled: result[15]! as bool,
-      pullToRefreshEnabled: result[16]! as bool,
-      domStorageEnabled: result[17]! as bool,
-      allowFileAccess: result[18]! as bool,
-      allowContentAccess: result[19]! as bool,
-      mixedContentMode: result[20]! as MixedContentModeMessage,
-      contentMode: result[21]! as ContentModeMessage,
-      allowsLinkPreview: result[22]! as bool,
-      geolocationEnabled: result[23]! as bool,
-      algorithmicDarkeningAllowed: result[24]! as bool,
-      thirdPartyCookiesEnabled: result[25]! as bool,
-      safeBrowsingEnabled: result[26]! as bool,
-      userInterfaceStyle: result[27]! as UserInterfaceStyleMessage,
-      minimumFontSize: result[28] as int?,
-      userAgent: result[29] as String?,
-      applicationNameForUserAgent: result[30] as String?,
+      backgroundColor: result[7] as int?,
+      passkeysEnabled: result[8]! as bool,
+      allowsBackForwardNavigationGestures: result[9]! as bool,
+      inspectable: result[10]! as bool,
+      textZoom: result[11]! as int,
+      cacheMode: result[12]! as CacheModeMessage,
+      incognito: result[13]! as bool,
+      javaScriptCanOpenWindowsAutomatically: result[14]! as bool,
+      scrollbarsVisible: result[15]! as bool,
+      overScrollEnabled: result[16]! as bool,
+      pullToRefreshEnabled: result[17]! as bool,
+      domStorageEnabled: result[18]! as bool,
+      allowFileAccess: result[19]! as bool,
+      allowContentAccess: result[20]! as bool,
+      mixedContentMode: result[21]! as MixedContentModeMessage,
+      contentMode: result[22]! as ContentModeMessage,
+      allowsLinkPreview: result[23]! as bool,
+      geolocationEnabled: result[24]! as bool,
+      algorithmicDarkeningAllowed: result[25]! as bool,
+      thirdPartyCookiesEnabled: result[26]! as bool,
+      safeBrowsingEnabled: result[27]! as bool,
+      userInterfaceStyle: result[28]! as UserInterfaceStyleMessage,
+      minimumFontSize: result[29] as int?,
+      userAgent: result[30] as String?,
+      applicationNameForUserAgent: result[31] as String?,
     );
   }
 
@@ -430,7 +437,7 @@ class WebViewSettingsMessage {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(javaScriptEnabled, other.javaScriptEnabled) && _deepEquals(mediaPlaybackRequiresUserGesture, other.mediaPlaybackRequiresUserGesture) && _deepEquals(allowsInlineMediaPlayback, other.allowsInlineMediaPlayback) && _deepEquals(supportZoom, other.supportZoom) && _deepEquals(builtInZoomControls, other.builtInZoomControls) && _deepEquals(displayZoomControls, other.displayZoomControls) && _deepEquals(transparentBackground, other.transparentBackground) && _deepEquals(passkeysEnabled, other.passkeysEnabled) && _deepEquals(allowsBackForwardNavigationGestures, other.allowsBackForwardNavigationGestures) && _deepEquals(inspectable, other.inspectable) && _deepEquals(textZoom, other.textZoom) && _deepEquals(cacheMode, other.cacheMode) && _deepEquals(incognito, other.incognito) && _deepEquals(javaScriptCanOpenWindowsAutomatically, other.javaScriptCanOpenWindowsAutomatically) && _deepEquals(scrollbarsVisible, other.scrollbarsVisible) && _deepEquals(overScrollEnabled, other.overScrollEnabled) && _deepEquals(pullToRefreshEnabled, other.pullToRefreshEnabled) && _deepEquals(domStorageEnabled, other.domStorageEnabled) && _deepEquals(allowFileAccess, other.allowFileAccess) && _deepEquals(allowContentAccess, other.allowContentAccess) && _deepEquals(mixedContentMode, other.mixedContentMode) && _deepEquals(contentMode, other.contentMode) && _deepEquals(allowsLinkPreview, other.allowsLinkPreview) && _deepEquals(geolocationEnabled, other.geolocationEnabled) && _deepEquals(algorithmicDarkeningAllowed, other.algorithmicDarkeningAllowed) && _deepEquals(thirdPartyCookiesEnabled, other.thirdPartyCookiesEnabled) && _deepEquals(safeBrowsingEnabled, other.safeBrowsingEnabled) && _deepEquals(userInterfaceStyle, other.userInterfaceStyle) && _deepEquals(minimumFontSize, other.minimumFontSize) && _deepEquals(userAgent, other.userAgent) && _deepEquals(applicationNameForUserAgent, other.applicationNameForUserAgent);
+    return _deepEquals(javaScriptEnabled, other.javaScriptEnabled) && _deepEquals(mediaPlaybackRequiresUserGesture, other.mediaPlaybackRequiresUserGesture) && _deepEquals(allowsInlineMediaPlayback, other.allowsInlineMediaPlayback) && _deepEquals(supportZoom, other.supportZoom) && _deepEquals(builtInZoomControls, other.builtInZoomControls) && _deepEquals(displayZoomControls, other.displayZoomControls) && _deepEquals(transparentBackground, other.transparentBackground) && _deepEquals(backgroundColor, other.backgroundColor) && _deepEquals(passkeysEnabled, other.passkeysEnabled) && _deepEquals(allowsBackForwardNavigationGestures, other.allowsBackForwardNavigationGestures) && _deepEquals(inspectable, other.inspectable) && _deepEquals(textZoom, other.textZoom) && _deepEquals(cacheMode, other.cacheMode) && _deepEquals(incognito, other.incognito) && _deepEquals(javaScriptCanOpenWindowsAutomatically, other.javaScriptCanOpenWindowsAutomatically) && _deepEquals(scrollbarsVisible, other.scrollbarsVisible) && _deepEquals(overScrollEnabled, other.overScrollEnabled) && _deepEquals(pullToRefreshEnabled, other.pullToRefreshEnabled) && _deepEquals(domStorageEnabled, other.domStorageEnabled) && _deepEquals(allowFileAccess, other.allowFileAccess) && _deepEquals(allowContentAccess, other.allowContentAccess) && _deepEquals(mixedContentMode, other.mixedContentMode) && _deepEquals(contentMode, other.contentMode) && _deepEquals(allowsLinkPreview, other.allowsLinkPreview) && _deepEquals(geolocationEnabled, other.geolocationEnabled) && _deepEquals(algorithmicDarkeningAllowed, other.algorithmicDarkeningAllowed) && _deepEquals(thirdPartyCookiesEnabled, other.thirdPartyCookiesEnabled) && _deepEquals(safeBrowsingEnabled, other.safeBrowsingEnabled) && _deepEquals(userInterfaceStyle, other.userInterfaceStyle) && _deepEquals(minimumFontSize, other.minimumFontSize) && _deepEquals(userAgent, other.userAgent) && _deepEquals(applicationNameForUserAgent, other.applicationNameForUserAgent);
   }
 
   @override
@@ -439,7 +446,7 @@ class WebViewSettingsMessage {
 
   @override
   String toString() {
-    return 'WebViewSettingsMessage(javaScriptEnabled: $javaScriptEnabled, mediaPlaybackRequiresUserGesture: $mediaPlaybackRequiresUserGesture, allowsInlineMediaPlayback: $allowsInlineMediaPlayback, supportZoom: $supportZoom, builtInZoomControls: $builtInZoomControls, displayZoomControls: $displayZoomControls, transparentBackground: $transparentBackground, passkeysEnabled: $passkeysEnabled, allowsBackForwardNavigationGestures: $allowsBackForwardNavigationGestures, inspectable: $inspectable, textZoom: $textZoom, cacheMode: $cacheMode, incognito: $incognito, javaScriptCanOpenWindowsAutomatically: $javaScriptCanOpenWindowsAutomatically, scrollbarsVisible: $scrollbarsVisible, overScrollEnabled: $overScrollEnabled, pullToRefreshEnabled: $pullToRefreshEnabled, domStorageEnabled: $domStorageEnabled, allowFileAccess: $allowFileAccess, allowContentAccess: $allowContentAccess, mixedContentMode: $mixedContentMode, contentMode: $contentMode, allowsLinkPreview: $allowsLinkPreview, geolocationEnabled: $geolocationEnabled, algorithmicDarkeningAllowed: $algorithmicDarkeningAllowed, thirdPartyCookiesEnabled: $thirdPartyCookiesEnabled, safeBrowsingEnabled: $safeBrowsingEnabled, userInterfaceStyle: $userInterfaceStyle, minimumFontSize: $minimumFontSize, userAgent: $userAgent, applicationNameForUserAgent: $applicationNameForUserAgent)';
+    return 'WebViewSettingsMessage(javaScriptEnabled: $javaScriptEnabled, mediaPlaybackRequiresUserGesture: $mediaPlaybackRequiresUserGesture, allowsInlineMediaPlayback: $allowsInlineMediaPlayback, supportZoom: $supportZoom, builtInZoomControls: $builtInZoomControls, displayZoomControls: $displayZoomControls, transparentBackground: $transparentBackground, backgroundColor: $backgroundColor, passkeysEnabled: $passkeysEnabled, allowsBackForwardNavigationGestures: $allowsBackForwardNavigationGestures, inspectable: $inspectable, textZoom: $textZoom, cacheMode: $cacheMode, incognito: $incognito, javaScriptCanOpenWindowsAutomatically: $javaScriptCanOpenWindowsAutomatically, scrollbarsVisible: $scrollbarsVisible, overScrollEnabled: $overScrollEnabled, pullToRefreshEnabled: $pullToRefreshEnabled, domStorageEnabled: $domStorageEnabled, allowFileAccess: $allowFileAccess, allowContentAccess: $allowContentAccess, mixedContentMode: $mixedContentMode, contentMode: $contentMode, allowsLinkPreview: $allowsLinkPreview, geolocationEnabled: $geolocationEnabled, algorithmicDarkeningAllowed: $algorithmicDarkeningAllowed, thirdPartyCookiesEnabled: $thirdPartyCookiesEnabled, safeBrowsingEnabled: $safeBrowsingEnabled, userInterfaceStyle: $userInterfaceStyle, minimumFontSize: $minimumFontSize, userAgent: $userAgent, applicationNameForUserAgent: $applicationNameForUserAgent)';
   }
 }
 
