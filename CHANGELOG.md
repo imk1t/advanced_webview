@@ -6,7 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
-## 0.13.0 - 2026-12-25
+## 0.13.0 - 2026-12-26
 
 - Add `AdvancedWebViewController.setContentBlockers`, `ContentBlockerRule`, `ContentBlockerAction` and `ContentBlockerResourceType`: block requests whose URL matches a regular expression (optionally only for some resource types) and hide page elements with a CSS selector. iOS compiles the rules to a `WKContentRuleList`; Android cancels requests in `shouldInterceptRequest`, infers the resource type from the request, and hides elements with a document-start script.
 - Add `AdvancedWebViewController.loadData`: load bytes of any MIME type and character encoding with an optional base URL, for example an image, a PDF or HTML in a legacy encoding.
