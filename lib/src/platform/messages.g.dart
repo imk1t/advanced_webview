@@ -2542,6 +2542,26 @@ class AdvancedWebViewHostApi {
     ;
   }
 
+  /// Loads raw `data` of the given `mimeType` and character `encoding`. A null
+  /// `baseUrl` means `about:blank`.
+  Future<void> loadData(int webViewId, Uint8List data, String mimeType, String encoding, String? baseUrl) async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.advanced_webview.AdvancedWebViewHostApi.loadData$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[webViewId, data, mimeType, encoding, baseUrl]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
   /// Loads `url` with an explicit method. A `body` is only sent with POST.
   Future<void> loadRequest(int webViewId, String url, HttpMethodMessage method, Map<String, String> headers, Uint8List? body) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.advanced_webview.AdvancedWebViewHostApi.loadRequest$pigeonVar_messageChannelSuffix';
